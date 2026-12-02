@@ -26,6 +26,9 @@ module MaytesApiClient
 
     attr_accessor :checkout_url
 
+    # The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+    attr_accessor :refund_url
+
     attr_accessor :merchant_expires_at
 
     attr_accessor :captured_at
@@ -58,6 +61,7 @@ module MaytesApiClient
         :'status' => :'status',
         :'transaction_ref' => :'transaction_ref',
         :'checkout_url' => :'checkout_url',
+        :'refund_url' => :'refund_url',
         :'merchant_expires_at' => :'merchant_expires_at',
         :'captured_at' => :'captured_at',
         :'return_url' => :'return_url',
@@ -91,6 +95,7 @@ module MaytesApiClient
         :'status' => :'String',
         :'transaction_ref' => :'String',
         :'checkout_url' => :'String',
+        :'refund_url' => :'String',
         :'merchant_expires_at' => :'Time',
         :'captured_at' => :'Time',
         :'return_url' => :'String',
@@ -163,6 +168,12 @@ module MaytesApiClient
         self.checkout_url = attributes[:'checkout_url']
       else
         self.checkout_url = nil
+      end
+
+      if attributes.key?(:'refund_url')
+        self.refund_url = attributes[:'refund_url']
+      else
+        self.refund_url = nil
       end
 
       if attributes.key?(:'merchant_expires_at')
@@ -255,6 +266,10 @@ module MaytesApiClient
         invalid_properties.push('invalid value for "checkout_url", checkout_url cannot be nil.')
       end
 
+      if @refund_url.nil?
+        invalid_properties.push('invalid value for "refund_url", refund_url cannot be nil.')
+      end
+
       if @amount.nil?
         invalid_properties.push('invalid value for "amount", amount cannot be nil.')
       end
@@ -309,6 +324,7 @@ module MaytesApiClient
       return false if @checkout_uuid.nil?
       return false if @status.nil?
       return false if @checkout_url.nil?
+      return false if @refund_url.nil?
       return false if @amount.nil?
       return false if @currency.nil?
       return false if @service_fee.nil?
@@ -351,6 +367,16 @@ module MaytesApiClient
       end
 
       @checkout_url = checkout_url
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] refund_url Value to be assigned
+    def refund_url=(refund_url)
+      if refund_url.nil?
+        fail ArgumentError, 'refund_url cannot be nil'
+      end
+
+      @refund_url = refund_url
     end
 
     # Custom attribute writer method with validation
@@ -449,6 +475,7 @@ module MaytesApiClient
           status == o.status &&
           transaction_ref == o.transaction_ref &&
           checkout_url == o.checkout_url &&
+          refund_url == o.refund_url &&
           merchant_expires_at == o.merchant_expires_at &&
           captured_at == o.captured_at &&
           return_url == o.return_url &&
@@ -472,7 +499,7 @@ module MaytesApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [checkout_uuid, merchant_order_id, status, transaction_ref, checkout_url, merchant_expires_at, captured_at, return_url, cancel_url, amount, currency, service_fee, refunded_amount, remaining_amount, merchant_processor_fee, merchant_service_fee, last_refund_at].hash
+      [checkout_uuid, merchant_order_id, status, transaction_ref, checkout_url, refund_url, merchant_expires_at, captured_at, return_url, cancel_url, amount, currency, service_fee, refunded_amount, remaining_amount, merchant_processor_fee, merchant_service_fee, last_refund_at].hash
     end
 
     # Builds the object from hash

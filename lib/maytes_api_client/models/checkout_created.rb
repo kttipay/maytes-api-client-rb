@@ -21,6 +21,9 @@ module MaytesApiClient
 
     attr_accessor :checkout_url
 
+    # The Maytes refund screen for this checkout, for a popup in your own dashboard. Add `?refund=full` or `?refund=partial` to open on that step. Your staff sign in to the portal.
+    attr_accessor :refund_url
+
     attr_accessor :expires_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -29,6 +32,7 @@ module MaytesApiClient
         :'checkout_uuid' => :'checkout_uuid',
         :'status' => :'status',
         :'checkout_url' => :'checkout_url',
+        :'refund_url' => :'refund_url',
         :'expires_at' => :'expires_at'
       }
     end
@@ -49,6 +53,7 @@ module MaytesApiClient
         :'checkout_uuid' => :'String',
         :'status' => :'String',
         :'checkout_url' => :'String',
+        :'refund_url' => :'String',
         :'expires_at' => :'Time'
       }
     end
@@ -94,6 +99,12 @@ module MaytesApiClient
         self.checkout_url = nil
       end
 
+      if attributes.key?(:'refund_url')
+        self.refund_url = attributes[:'refund_url']
+      else
+        self.refund_url = nil
+      end
+
       if attributes.key?(:'expires_at')
         self.expires_at = attributes[:'expires_at']
       else
@@ -118,6 +129,10 @@ module MaytesApiClient
         invalid_properties.push('invalid value for "checkout_url", checkout_url cannot be nil.')
       end
 
+      if @refund_url.nil?
+        invalid_properties.push('invalid value for "refund_url", refund_url cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -128,6 +143,7 @@ module MaytesApiClient
       return false if @checkout_uuid.nil?
       return false if @status.nil?
       return false if @checkout_url.nil?
+      return false if @refund_url.nil?
       true
     end
 
@@ -161,6 +177,16 @@ module MaytesApiClient
       @checkout_url = checkout_url
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] refund_url Value to be assigned
+    def refund_url=(refund_url)
+      if refund_url.nil?
+        fail ArgumentError, 'refund_url cannot be nil'
+      end
+
+      @refund_url = refund_url
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -169,6 +195,7 @@ module MaytesApiClient
           checkout_uuid == o.checkout_uuid &&
           status == o.status &&
           checkout_url == o.checkout_url &&
+          refund_url == o.refund_url &&
           expires_at == o.expires_at
     end
 
@@ -181,7 +208,7 @@ module MaytesApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [checkout_uuid, status, checkout_url, expires_at].hash
+      [checkout_uuid, status, checkout_url, refund_url, expires_at].hash
     end
 
     # Builds the object from hash

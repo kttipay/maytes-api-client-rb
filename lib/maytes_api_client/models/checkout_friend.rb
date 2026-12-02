@@ -17,7 +17,7 @@ module MaytesApiClient
   class CheckoutFriend < ApiModelBase
     attr_accessor :name
 
-    # E.164, e.g. +61412345678
+    # Best as E.164, e.g. +61412345678. A national number of your own country is fine. It only pre-fills the customer’s screen, so it is never a reason to refuse the checkout. Leave it out when you only know the name.
     attr_accessor :mobile
 
     attr_accessor :email
@@ -63,6 +63,7 @@ module MaytesApiClient
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'mobile',
         :'email',
       ])
     end
@@ -91,8 +92,6 @@ module MaytesApiClient
 
       if attributes.key?(:'mobile')
         self.mobile = attributes[:'mobile']
-      else
-        self.mobile = nil
       end
 
       if attributes.key?(:'email')
@@ -127,16 +126,8 @@ module MaytesApiClient
         invalid_properties.push('invalid value for "name", the character length must be greater than or equal to 1.')
       end
 
-      if @mobile.nil?
-        invalid_properties.push('invalid value for "mobile", mobile cannot be nil.')
-      end
-
-      if @mobile.to_s.length > 20
-        invalid_properties.push('invalid value for "mobile", the character length must be smaller than or equal to 20.')
-      end
-
-      if @mobile.to_s.length < 3
-        invalid_properties.push('invalid value for "mobile", the character length must be greater than or equal to 3.')
+      if !@mobile.nil? && @mobile.to_s.length > 100
+        invalid_properties.push('invalid value for "mobile", the character length must be smaller than or equal to 100.')
       end
 
       pattern = Regexp.new(/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
@@ -162,9 +153,7 @@ module MaytesApiClient
       return false if @name.nil?
       return false if @name.to_s.length > 200
       return false if @name.to_s.length < 1
-      return false if @mobile.nil?
-      return false if @mobile.to_s.length > 20
-      return false if @mobile.to_s.length < 3
+      return false if !@mobile.nil? && @mobile.to_s.length > 100
       return false if !@email.nil? && @email !~ Regexp.new(/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
       return false if !@amount.nil? && @amount <= 0
       return false if !@items.nil? && @items.length < 1
@@ -192,16 +181,8 @@ module MaytesApiClient
     # Custom attribute writer method with validation
     # @param [Object] mobile Value to be assigned
     def mobile=(mobile)
-      if mobile.nil?
-        fail ArgumentError, 'mobile cannot be nil'
-      end
-
-      if mobile.to_s.length > 20
-        fail ArgumentError, 'invalid value for "mobile", the character length must be smaller than or equal to 20.'
-      end
-
-      if mobile.to_s.length < 3
-        fail ArgumentError, 'invalid value for "mobile", the character length must be greater than or equal to 3.'
+      if !mobile.nil? && mobile.to_s.length > 100
+        fail ArgumentError, 'invalid value for "mobile", the character length must be smaller than or equal to 100.'
       end
 
       @mobile = mobile

@@ -9,6 +9,7 @@
 | **status** | **String** |  |  |
 | **transaction_ref** | **String** | Always null. Will be removed in a future API version. |  |
 | **checkout_url** | **String** |  |  |
+| **refund_url** | **String** | The Maytes refund screen for this checkout, for a popup in your own dashboard. Add &#x60;?refund&#x3D;full&#x60; or &#x60;?refund&#x3D;partial&#x60; to open on that step. Your staff sign in to the portal. |  |
 | **merchant_expires_at** | **Time** |  |  |
 | **captured_at** | **Time** |  |  |
 | **return_url** | **String** |  |  |
@@ -33,6 +34,7 @@ instance = MaytesApiClient::Checkout.new(
   status: null,
   transaction_ref: null,
   checkout_url: null,
+  refund_url: null,
   merchant_expires_at: null,
   captured_at: null,
   return_url: null,
