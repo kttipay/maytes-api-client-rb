@@ -43,6 +43,9 @@ module MaytesApiClient
 
     attr_accessor :allocation_model
 
+    # Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account.
+    attr_accessor :site_reference
+
     # Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it.
     attr_accessor :friends
 
@@ -85,6 +88,7 @@ module MaytesApiClient
         :'customer_data' => :'customer_data',
         :'metadata' => :'metadata',
         :'allocation_model' => :'allocation_model',
+        :'site_reference' => :'site_reference',
         :'friends' => :'friends'
       }
     end
@@ -116,6 +120,7 @@ module MaytesApiClient
         :'customer_data' => :'CustomerData',
         :'metadata' => :'Hash<String, Object>',
         :'allocation_model' => :'String',
+        :'site_reference' => :'String',
         :'friends' => :'CheckoutFriends'
       }
     end
@@ -132,6 +137,7 @@ module MaytesApiClient
         :'customer_data',
         :'metadata',
         :'allocation_model',
+        :'site_reference',
         :'friends'
       ])
     end
@@ -226,6 +232,10 @@ module MaytesApiClient
         self.allocation_model = attributes[:'allocation_model']
       end
 
+      if attributes.key?(:'site_reference')
+        self.site_reference = attributes[:'site_reference']
+      end
+
       if attributes.key?(:'friends')
         self.friends = attributes[:'friends']
       end
@@ -273,6 +283,10 @@ module MaytesApiClient
         invalid_properties.push('invalid value for "shipping_amount", must be greater than or equal to 0.')
       end
 
+      if !@site_reference.nil? && @site_reference.to_s.length < 1
+        invalid_properties.push('invalid value for "site_reference", the character length must be greater than or equal to 1.')
+      end
+
       invalid_properties
     end
 
@@ -291,6 +305,7 @@ module MaytesApiClient
       return false if !@shipping_amount.nil? && @shipping_amount < 0
       allocation_model_validator = EnumAttributeValidator.new('String', ["basic_amount", "item_assignment"])
       return false unless allocation_model_validator.valid?(@allocation_model)
+      return false if !@site_reference.nil? && @site_reference.to_s.length < 1
       true
     end
 
@@ -377,6 +392,16 @@ module MaytesApiClient
       @allocation_model = allocation_model
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] site_reference Value to be assigned
+    def site_reference=(site_reference)
+      if !site_reference.nil? && site_reference.to_s.length < 1
+        fail ArgumentError, 'invalid value for "site_reference", the character length must be greater than or equal to 1.'
+      end
+
+      @site_reference = site_reference
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -396,6 +421,7 @@ module MaytesApiClient
           customer_data == o.customer_data &&
           metadata == o.metadata &&
           allocation_model == o.allocation_model &&
+          site_reference == o.site_reference &&
           friends == o.friends
     end
 
@@ -408,7 +434,7 @@ module MaytesApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [merchant_order_id, merchant_expires_at, total_amount, currency, return_url, cancel_url, items, fees, discounts, tax, shipping_amount, customer_data, metadata, allocation_model, friends].hash
+      [merchant_order_id, merchant_expires_at, total_amount, currency, return_url, cancel_url, items, fees, discounts, tax, shipping_amount, customer_data, metadata, allocation_model, site_reference, friends].hash
     end
 
     # Builds the object from hash

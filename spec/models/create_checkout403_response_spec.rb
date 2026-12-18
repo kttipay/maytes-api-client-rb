@@ -42,7 +42,7 @@ describe MaytesApiClient::CreateCheckout403Response do
   describe 'test attribute "code"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["api_checkouts_disabled"])
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["api_checkouts_disabled", "sites_not_enabled"])
       # validator.allowable_values.each do |value|
       #   expect { instance.code = value }.not_to raise_error
       # end

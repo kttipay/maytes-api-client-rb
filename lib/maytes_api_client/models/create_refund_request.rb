@@ -18,7 +18,7 @@ module MaytesApiClient
     # Free-text reason; forwarded to Stripe as refund metadata.
     attr_accessor :reason
 
-    # Idempotency key scoped to the merchant. Repeating the same value returns the existing refund.
+    # Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key.
     attr_accessor :merchant_refund_ref
 
     # Attribute mapping from ruby-style variable name to JSON key.

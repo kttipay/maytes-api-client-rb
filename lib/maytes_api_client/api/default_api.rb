@@ -475,6 +475,132 @@ module MaytesApiClient
       return data, status_code, headers
     end
 
+    # List a checkout's payments
+    # Every authorised or captured payment of the checkout: the buyer's own payments and each mate's. Each carries the `uuid` to refund it by and its `refundable_amount`.
+    # @param checkout_uuid [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListCheckoutPaymentsResponse]
+    def list_checkout_payments(checkout_uuid, opts = {})
+      data, _status_code, _headers = list_checkout_payments_with_http_info(checkout_uuid, opts)
+      data
+    end
+
+    # List a checkout&#39;s payments
+    # Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+    # @param checkout_uuid [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListCheckoutPaymentsResponse, Integer, Hash)>] ListCheckoutPaymentsResponse data, response status code and response headers
+    def list_checkout_payments_with_http_info(checkout_uuid, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.list_checkout_payments ...'
+      end
+      # verify the required parameter 'checkout_uuid' is set
+      if @api_client.config.client_side_validation && checkout_uuid.nil?
+        fail ArgumentError, "Missing the required parameter 'checkout_uuid' when calling DefaultApi.list_checkout_payments"
+      end
+      # resource path
+      local_var_path = '/api/merchant/v1/checkouts/{checkoutUuid}/payments'.sub('{checkoutUuid}', CGI.escape(checkout_uuid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListCheckoutPaymentsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.list_checkout_payments",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#list_checkout_payments\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List a checkout's refunds
+    # Every refund of the checkout, newest first, however it was started.
+    # @param checkout_uuid [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListCheckoutRefundsResponse]
+    def list_checkout_refunds(checkout_uuid, opts = {})
+      data, _status_code, _headers = list_checkout_refunds_with_http_info(checkout_uuid, opts)
+      data
+    end
+
+    # List a checkout&#39;s refunds
+    # Every refund of the checkout, newest first, however it was started.
+    # @param checkout_uuid [String] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListCheckoutRefundsResponse, Integer, Hash)>] ListCheckoutRefundsResponse data, response status code and response headers
+    def list_checkout_refunds_with_http_info(checkout_uuid, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.list_checkout_refunds ...'
+      end
+      # verify the required parameter 'checkout_uuid' is set
+      if @api_client.config.client_side_validation && checkout_uuid.nil?
+        fail ArgumentError, "Missing the required parameter 'checkout_uuid' when calling DefaultApi.list_checkout_refunds"
+      end
+      # resource path
+      local_var_path = '/api/merchant/v1/checkouts/{checkoutUuid}/refunds'.sub('{checkoutUuid}', CGI.escape(checkout_uuid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListCheckoutRefundsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.list_checkout_refunds",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#list_checkout_refunds\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # List settlements for this merchant
     # Returns settlements for the authenticated merchant. Default sort: created_at ASC.
     # @param [Hash] opts the optional parameters
@@ -635,6 +761,86 @@ module MaytesApiClient
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DefaultApi#refund_checkout\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Refund one payment of a checkout
+    # Refunds `amount` of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+    # @param checkout_uuid [String] 
+    # @param payment_uuid [String] 
+    # @param refund_checkout_payment_request [RefundCheckoutPaymentRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [RefundCheckoutPaymentResponse]
+    def refund_checkout_payment(checkout_uuid, payment_uuid, refund_checkout_payment_request, opts = {})
+      data, _status_code, _headers = refund_checkout_payment_with_http_info(checkout_uuid, payment_uuid, refund_checkout_payment_request, opts)
+      data
+    end
+
+    # Refund one payment of a checkout
+    # Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+    # @param checkout_uuid [String] 
+    # @param payment_uuid [String] 
+    # @param refund_checkout_payment_request [RefundCheckoutPaymentRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(RefundCheckoutPaymentResponse, Integer, Hash)>] RefundCheckoutPaymentResponse data, response status code and response headers
+    def refund_checkout_payment_with_http_info(checkout_uuid, payment_uuid, refund_checkout_payment_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DefaultApi.refund_checkout_payment ...'
+      end
+      # verify the required parameter 'checkout_uuid' is set
+      if @api_client.config.client_side_validation && checkout_uuid.nil?
+        fail ArgumentError, "Missing the required parameter 'checkout_uuid' when calling DefaultApi.refund_checkout_payment"
+      end
+      # verify the required parameter 'payment_uuid' is set
+      if @api_client.config.client_side_validation && payment_uuid.nil?
+        fail ArgumentError, "Missing the required parameter 'payment_uuid' when calling DefaultApi.refund_checkout_payment"
+      end
+      # verify the required parameter 'refund_checkout_payment_request' is set
+      if @api_client.config.client_side_validation && refund_checkout_payment_request.nil?
+        fail ArgumentError, "Missing the required parameter 'refund_checkout_payment_request' when calling DefaultApi.refund_checkout_payment"
+      end
+      # resource path
+      local_var_path = '/api/merchant/v1/checkouts/{checkoutUuid}/payments/{paymentUuid}/refunds'.sub('{checkoutUuid}', CGI.escape(checkout_uuid.to_s)).sub('{paymentUuid}', CGI.escape(payment_uuid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(refund_checkout_payment_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RefundCheckoutPaymentResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearer']
+
+      new_options = opts.merge(
+        :operation => :"DefaultApi.refund_checkout_payment",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DefaultApi#refund_checkout_payment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

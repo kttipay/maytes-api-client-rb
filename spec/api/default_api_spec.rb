@@ -111,6 +111,30 @@ describe 'DefaultApi' do
     end
   end
 
+  # unit tests for list_checkout_payments
+  # List a checkout&#39;s payments
+  # Every authorised or captured payment of the checkout: the buyer&#39;s own payments and each mate&#39;s. Each carries the &#x60;uuid&#x60; to refund it by and its &#x60;refundable_amount&#x60;.
+  # @param checkout_uuid 
+  # @param [Hash] opts the optional parameters
+  # @return [ListCheckoutPaymentsResponse]
+  describe 'list_checkout_payments test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for list_checkout_refunds
+  # List a checkout&#39;s refunds
+  # Every refund of the checkout, newest first, however it was started.
+  # @param checkout_uuid 
+  # @param [Hash] opts the optional parameters
+  # @return [ListCheckoutRefundsResponse]
+  describe 'list_checkout_refunds test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for list_settlements
   # List settlements for this merchant
   # Returns settlements for the authenticated merchant. Default sort: created_at ASC.
@@ -137,6 +161,20 @@ describe 'DefaultApi' do
   # @param [Hash] opts the optional parameters
   # @return [nil]
   describe 'refund_checkout test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for refund_checkout_payment
+  # Refund one payment of a checkout
+  # Refunds &#x60;amount&#x60; of one payment. Returns 202 with the refund; Stripe confirms later, through the refund webhooks or the refunds list. One refund can be going through per checkout at a time.
+  # @param checkout_uuid 
+  # @param payment_uuid 
+  # @param refund_checkout_payment_request 
+  # @param [Hash] opts the optional parameters
+  # @return [RefundCheckoutPaymentResponse]
+  describe 'refund_checkout_payment test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

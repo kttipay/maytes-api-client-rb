@@ -41,6 +41,9 @@ module MaytesApiClient
 
     attr_accessor :currency
 
+    # The site this checkout is for, or null when it names none.
+    attr_accessor :site
+
     attr_accessor :service_fee
 
     attr_accessor :refunded_amount
@@ -68,6 +71,7 @@ module MaytesApiClient
         :'cancel_url' => :'cancel_url',
         :'amount' => :'amount',
         :'currency' => :'currency',
+        :'site' => :'site',
         :'service_fee' => :'service_fee',
         :'refunded_amount' => :'refunded_amount',
         :'remaining_amount' => :'remaining_amount',
@@ -102,6 +106,7 @@ module MaytesApiClient
         :'cancel_url' => :'String',
         :'amount' => :'Integer',
         :'currency' => :'String',
+        :'site' => :'CheckoutSite',
         :'service_fee' => :'Fee',
         :'refunded_amount' => :'Integer',
         :'remaining_amount' => :'Integer',
@@ -120,6 +125,7 @@ module MaytesApiClient
         :'captured_at',
         :'return_url',
         :'cancel_url',
+        :'site',
         :'last_refund_at'
       ])
     end
@@ -210,6 +216,12 @@ module MaytesApiClient
         self.currency = attributes[:'currency']
       else
         self.currency = nil
+      end
+
+      if attributes.key?(:'site')
+        self.site = attributes[:'site']
+      else
+        self.site = nil
       end
 
       if attributes.key?(:'service_fee')
@@ -482,6 +494,7 @@ module MaytesApiClient
           cancel_url == o.cancel_url &&
           amount == o.amount &&
           currency == o.currency &&
+          site == o.site &&
           service_fee == o.service_fee &&
           refunded_amount == o.refunded_amount &&
           remaining_amount == o.remaining_amount &&
@@ -499,7 +512,7 @@ module MaytesApiClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [checkout_uuid, merchant_order_id, status, transaction_ref, checkout_url, refund_url, merchant_expires_at, captured_at, return_url, cancel_url, amount, currency, service_fee, refunded_amount, remaining_amount, merchant_processor_fee, merchant_service_fee, last_refund_at].hash
+      [checkout_uuid, merchant_order_id, status, transaction_ref, checkout_url, refund_url, merchant_expires_at, captured_at, return_url, cancel_url, amount, currency, site, service_fee, refunded_amount, remaining_amount, merchant_processor_fee, merchant_service_fee, last_refund_at].hash
     end
 
     # Builds the object from hash

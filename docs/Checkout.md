@@ -16,6 +16,7 @@
 | **cancel_url** | **String** |  |  |
 | **amount** | **Integer** |  |  |
 | **currency** | **String** |  |  |
+| **site** | [**CheckoutSite**](CheckoutSite.md) | The site this checkout is for, or null when it names none. |  |
 | **service_fee** | [**Fee**](Fee.md) |  |  |
 | **refunded_amount** | **Integer** |  |  |
 | **remaining_amount** | **Integer** |  |  |
@@ -41,6 +42,7 @@ instance = MaytesApiClient::Checkout.new(
   cancel_url: null,
   amount: null,
   currency: null,
+  site: null,
   service_fee: null,
   refunded_amount: null,
   remaining_amount: null,

@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **reason** | **String** | Free-text reason; forwarded to Stripe as refund metadata. | [optional] |
-| **merchant_refund_ref** | **String** | Idempotency key scoped to the merchant. Repeating the same value returns the existing refund. |  |
+| **merchant_refund_ref** | **String** | Your own tag for this refund, sent back in the refund webhooks. Not an idempotency key. |  |
 
 ## Example
 
