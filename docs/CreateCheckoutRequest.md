@@ -18,7 +18,7 @@
 | **customer_data** | [**CustomerData**](CustomerData.md) |  | [optional] |
 | **metadata** | **Hash&lt;String, Object&gt;** |  | [optional] |
 | **allocation_model** | **String** |  | [optional] |
-| **site_reference** | **String** | Your own reference of the site this checkout is for, when you sell for several sites. Get checkout returns that site. Sites must be turned on for your account. | [optional] |
+| **site_reference** | **String** | Your own reference of the site this checkout is for, when you sell for several sites, exactly as set up with Maytes (case-sensitive). Get checkout returns that site. Sites must be turned on for your account. | [optional] |
 | **friends** | [**CheckoutFriends**](CheckoutFriends.md) | Who the customer is expected to split with. Pre-fills their share and allocation screens; the customer can still change it. Personal data — send it only when you hold it. | [optional] |
 
 ## Example

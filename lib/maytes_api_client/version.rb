@@ -11,5 +11,5 @@ Generator version: 7.22.0
 =end
 
 module MaytesApiClient
-  VERSION = '0.7.0'
+  VERSION = '0.7.1'
 end
